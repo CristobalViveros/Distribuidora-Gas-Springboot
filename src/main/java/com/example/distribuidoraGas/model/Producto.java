@@ -1,5 +1,8 @@
 package com.example.distribuidoraGas.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -15,6 +18,7 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class Producto {
 
     @Id
@@ -27,6 +31,7 @@ public class Producto {
     @Column(nullable = false, length = 50)
     private String categoria;
 
+    @JsonProperty("kilos")
     private Integer capacidadKg;
 
     @Column(nullable = false)
@@ -39,4 +44,7 @@ public class Producto {
 
     @Column(length = 255)
     private String imagen;
+
+    @Column(length = 255)
+    private String alt;
 }
