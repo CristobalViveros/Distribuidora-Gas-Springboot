@@ -4,5 +4,7 @@ public record AuthResponse(
         String token,
         String nombre,
         String email,
-        String rol) {
+        String rol,
+        String telefono,
+        String comuna) {
 }
