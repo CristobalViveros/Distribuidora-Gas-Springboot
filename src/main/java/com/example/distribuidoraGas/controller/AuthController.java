@@ -62,14 +62,20 @@ public class AuthController {
         return respuesta(usuario);
     }
 
-    @GetMapping("/me")
+        @GetMapping("/me")
     @SecurityRequirement(name = "bearerAuth")
     public AuthResponse me(Authentication authentication) {
         Usuario usuario = usuarioRepository.findByEmail(authentication.getName())
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "Usuario no encontrado"));
 
-        return new AuthResponse(null, usuario.getNombre(), usuario.getEmail(), usuario.getRol().name());
+        return new AuthResponse(
+                null,
+                usuario.getNombre(),
+                usuario.getEmail(),
+                usuario.getRol().name(),
+                usuario.getTelefono(),
+                usuario.getComuna());
     }
 
     private AuthResponse respuesta(Usuario usuario) {
@@ -77,6 +83,8 @@ public class AuthController {
                 jwtService.generar(usuario),
                 usuario.getNombre(),
                 usuario.getEmail(),
-                usuario.getRol().name());
+                usuario.getRol().name(),
+                usuario.getTelefono(),
+                usuario.getComuna());
     }
 }
