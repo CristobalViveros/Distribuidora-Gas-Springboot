@@ -1,5 +1,8 @@
 package com.example.distribuidoraGas.model;
 
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import jakarta.persistence.Column;
@@ -17,6 +20,7 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class Producto {
 
     @Id
@@ -29,7 +33,8 @@ public class Producto {
     @Column(nullable = false, length = 50)
     private String categoria;
 
-    @JsonProperty ("kilos")
+
+    @JsonProperty("kilos")
     private Integer capacidadKg;
 
     @Column(nullable = false)
